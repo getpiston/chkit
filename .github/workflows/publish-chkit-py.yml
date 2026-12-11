@@ -34,7 +34,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: piston-4cpu-ubuntu-2402
     steps:
       - uses: actions/checkout@v7
 

@@ -15,7 +15,10 @@ jobs:
   verify:
     outputs:
       version: ${{ steps.version.outputs.version }}
-    runs-on: blacksmith-16vcpu-ubuntu-2404
+    runs-on: piston-16cpu-ubuntu-2402
+    permissions:
+      contents: read
+      security-events: write # Upload Fallow SARIF
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -66,7 +69,7 @@ jobs:
     secrets: inherit
 
   deploy:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: piston-4cpu-ubuntu-2402
     needs: verify
     # Production and PR previews both deploy once verify passes. The
     # obsessiondb job reports on the managed target and gates nothing.
