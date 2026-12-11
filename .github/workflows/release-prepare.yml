@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   prepare:
-    runs-on: ubuntu-24.04
+    runs-on: piston-4cpu-ubuntu-2402
     permissions:
       contents: write # push the release branch
       pull-requests: write # open or refresh the release PR
